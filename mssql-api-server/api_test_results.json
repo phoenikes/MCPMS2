@@ -1,0 +1,1919 @@
+{
+  "timestamp": "2025-07-29 10:51:01",
+  "total_tests": 13,
+  "passed_tests": 13,
+  "failed_tests": 0,
+  "test_results": [
+    {
+      "test_name": "Root-Endpunkt",
+      "endpoint": "/",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "endpoints": {
+          "api_tools": "/api/tools",
+          "database_health": "/health/database",
+          "describe_table": "/api/describe_table",
+          "execute_sql": "/api/execute_sql",
+          "health": "/health",
+          "list_databases": "/api/list_databases",
+          "list_tables": "/api/list_tables"
+        },
+        "message": "MS SQL Server API",
+        "version": "1.0.0"
+      },
+      "success": true,
+      "request_data": null
+    },
+    {
+      "test_name": "Health-Check",
+      "endpoint": "/health",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "service": "MS SQL Server API",
+        "status": "healthy"
+      },
+      "success": true,
+      "request_data": null
+    },
+    {
+      "test_name": "Datenbank-Health",
+      "endpoint": "/health/database",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "database": {
+          "database": "SuPDatabase",
+          "status": "connected",
+          "version": "Microsoft SQL Server 2022 (RTM-GDR) (KB5046861) - 16.0.1135.2 (X64) \n\tOct 18 2024 15:31:58 \n\tCopyright (C) 2022 Microsoft Corporation\n\tStandard Edition (64-bit) on Windows Server 2019 Datacenter 10.0 <X64> (Build 17763: ) (Hypervisor)\n"
+        },
+        "status": "healthy"
+      },
+      "success": true,
+      "request_data": null
+    },
+    {
+      "test_name": "API-Tools",
+      "endpoint": "/api/tools",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "tools": [
+          {
+            "description": "Führt SQL-Abfragen aus",
+            "name": "execute_sql",
+            "parameters": {
+              "database": {
+                "description": "Datenbankname für diese Abfrage",
+                "required": false,
+                "type": "string"
+              },
+              "query": {
+                "description": "SQL-Abfrage",
+                "required": true,
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Listet alle Tabellen auf",
+            "name": "list_tables",
+            "parameters": {
+              "database": {
+                "description": "Datenbankname",
+                "required": false,
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Beschreibt eine Tabelle",
+            "name": "describe_table",
+            "parameters": {
+              "database": {
+                "description": "Datenbankname",
+                "required": false,
+                "type": "string"
+              },
+              "tableName": {
+                "description": "Tabellenname",
+                "required": true,
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Listet alle Datenbanken auf",
+            "name": "list_databases",
+            "parameters": {}
+          },
+          {
+            "description": "Prüft, ob ein Datensatz existiert und gibt zurück, ob ein Update oder Insert durchgeführt werden sollte",
+            "name": "check_upsert_data",
+            "parameters": {
+              "database": {
+                "description": "Datenbankname",
+                "required": false,
+                "type": "string"
+              },
+              "identity_columns": {
+                "description": "Identity-Spalten (optional)",
+                "required": false,
+                "type": "array"
+              },
+              "key_fields": {
+                "description": "Schlüsselfelder für die Suche",
+                "required": true,
+                "type": "array"
+              },
+              "search_fields": {
+                "description": "Suchfelder und -werte",
+                "required": true,
+                "type": "object"
+              },
+              "table": {
+                "description": "Tabellenname",
+                "required": true,
+                "type": "string"
+              },
+              "update_fields": {
+                "description": "Zu aktualisierende Felder und Werte",
+                "required": true,
+                "type": "object"
+              }
+            }
+          },
+          {
+            "description": "Wechselt die aktive Datenbank",
+            "name": "change_database",
+            "parameters": {
+              "database": {
+                "description": "Name der Datenbank, zu der gewechselt werden soll",
+                "required": true,
+                "type": "string"
+              }
+            }
+          },
+          {
+            "description": "Erstellt ein Backup einer Datenbank",
+            "name": "backup_database",
+            "parameters": {
+              "backup_filename": {
+                "description": "Name der Backup-Datei (z.B. 'test.bak')",
+                "required": true,
+                "type": "string"
+              },
+              "backup_path": {
+                "description": "Pfad, an dem das Backup gespeichert werden soll (z.B. 'P:\\')",
+                "required": true,
+                "type": "string"
+              },
+              "database": {
+                "description": "Name der zu sichernden Datenbank",
+                "required": true,
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "success": true,
+      "request_data": null
+    },
+    {
+      "test_name": "List-Databases (GET)",
+      "endpoint": "/api/list_databases",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "databases": [
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-11T19:43:24.910000",
+            "database_id": 23,
+            "name": "AI_MODEL_Feedback",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-09T15:53:36.793000",
+            "database_id": 14,
+            "name": "AMED_ECG_Holter",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-04T13:55:17.063000",
+            "database_id": 8,
+            "name": "AMED_ECG_resting",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-09-03T08:05:39.010000",
+            "database_id": 16,
+            "name": "AMED_ECG_Rythm",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-11T19:43:43.490000",
+            "database_id": 17,
+            "name": "AMED_ECG_Stress_NOUSE",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-01T12:51:18.570000",
+            "database_id": 19,
+            "name": "AMED_ECG_Stress_USE",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-04T11:34:28.590000",
+            "database_id": 30,
+            "name": "Automatic_Training",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-05-21T17:57:05.263000",
+            "database_id": 41,
+            "name": "Brunswick_Intern",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T13:34:42.303000",
+            "database_id": 21,
+            "name": "caldo_dev",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T16:55:41.200000",
+            "database_id": 27,
+            "name": "caldoc_prod",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-16T17:00:51.783000",
+            "database_id": 28,
+            "name": "Dicomcollector",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-28T12:36:48.300000",
+            "database_id": 38,
+            "name": "DicomViewer",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-06-20T11:03:54.053000",
+            "database_id": 6,
+            "name": "DWConfiguration",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-06-20T11:03:49.623000",
+            "database_id": 5,
+            "name": "DWDiagnostics",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-06-20T11:03:55.073000",
+            "database_id": 7,
+            "name": "DWQueue",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-10-17T16:02:33.507000",
+            "database_id": 20,
+            "name": "GERATHERMResp",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 100,
+            "create_date": "2024-07-08T09:26:54.493000",
+            "database_id": 13,
+            "name": "GerathermRespiratory",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 100,
+            "create_date": "2024-07-08T09:34:20.027000",
+            "database_id": 12,
+            "name": "GERRESP_NOTOUCH",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-27T00:33:26.833000",
+            "database_id": 29,
+            "name": "heydok_users",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-15T07:14:16.440000",
+            "database_id": 36,
+            "name": "InvoiceManager",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-08T15:05:49.660000",
+            "database_id": 34,
+            "name": "IT",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-10-24T11:10:04.250000",
+            "database_id": 10,
+            "name": "IT_DB",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-05-07T09:33:35.073000",
+            "database_id": 39,
+            "name": "IT-Management",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-16T12:13:27.010000",
+            "database_id": 37,
+            "name": "IT-NEW",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-09T13:40:56.863000",
+            "database_id": 35,
+            "name": "IT-Ticketsystem",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-03T14:49:16.707000",
+            "database_id": 22,
+            "name": "m1 bak",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-03T23:05:59.473000",
+            "database_id": 9,
+            "name": "M1-Data",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-08T15:01:16.577000",
+            "database_id": 33,
+            "name": "ModulareApp",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-06T12:49:37.850000",
+            "database_id": 32,
+            "name": "Parser",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-04T19:35:34.353000",
+            "database_id": 31,
+            "name": "patients",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 150,
+            "create_date": "2024-09-03T17:11:56.393000",
+            "database_id": 18,
+            "name": "SomnoDB",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T08:37:53.100000",
+            "database_id": 26,
+            "name": "SQLConHonorar",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-13T13:26:24.503000",
+            "database_id": 24,
+            "name": "SQLHK",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-13T11:30:27.793000",
+            "database_id": 15,
+            "name": "SQLHK_OLD",
+            "state_desc": "RECOVERY_PENDING"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T08:35:10.997000",
+            "database_id": 25,
+            "name": "SuPDatabase",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-05-03T23:29:31.580000",
+            "database_id": 40,
+            "name": "ueberweisungen",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-04T13:55:52.117000",
+            "database_id": 11,
+            "name": "ZAN_OLD",
+            "state_desc": "ONLINE"
+          }
+        ]
+      },
+      "success": true,
+      "request_data": null
+    },
+    {
+      "test_name": "List-Databases (POST)",
+      "endpoint": "/api/list_databases",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "databases": [
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-11T19:43:24.910000",
+            "database_id": 23,
+            "name": "AI_MODEL_Feedback",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-09T15:53:36.793000",
+            "database_id": 14,
+            "name": "AMED_ECG_Holter",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-04T13:55:17.063000",
+            "database_id": 8,
+            "name": "AMED_ECG_resting",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-09-03T08:05:39.010000",
+            "database_id": 16,
+            "name": "AMED_ECG_Rythm",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-11T19:43:43.490000",
+            "database_id": 17,
+            "name": "AMED_ECG_Stress_NOUSE",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-01T12:51:18.570000",
+            "database_id": 19,
+            "name": "AMED_ECG_Stress_USE",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-04T11:34:28.590000",
+            "database_id": 30,
+            "name": "Automatic_Training",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-05-21T17:57:05.263000",
+            "database_id": 41,
+            "name": "Brunswick_Intern",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T13:34:42.303000",
+            "database_id": 21,
+            "name": "caldo_dev",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T16:55:41.200000",
+            "database_id": 27,
+            "name": "caldoc_prod",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-16T17:00:51.783000",
+            "database_id": 28,
+            "name": "Dicomcollector",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-28T12:36:48.300000",
+            "database_id": 38,
+            "name": "DicomViewer",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-06-20T11:03:54.053000",
+            "database_id": 6,
+            "name": "DWConfiguration",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-06-20T11:03:49.623000",
+            "database_id": 5,
+            "name": "DWDiagnostics",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-06-20T11:03:55.073000",
+            "database_id": 7,
+            "name": "DWQueue",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-10-17T16:02:33.507000",
+            "database_id": 20,
+            "name": "GERATHERMResp",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 100,
+            "create_date": "2024-07-08T09:26:54.493000",
+            "database_id": 13,
+            "name": "GerathermRespiratory",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 100,
+            "create_date": "2024-07-08T09:34:20.027000",
+            "database_id": 12,
+            "name": "GERRESP_NOTOUCH",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-27T00:33:26.833000",
+            "database_id": 29,
+            "name": "heydok_users",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-15T07:14:16.440000",
+            "database_id": 36,
+            "name": "InvoiceManager",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-08T15:05:49.660000",
+            "database_id": 34,
+            "name": "IT",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-10-24T11:10:04.250000",
+            "database_id": 10,
+            "name": "IT_DB",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-05-07T09:33:35.073000",
+            "database_id": 39,
+            "name": "IT-Management",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-16T12:13:27.010000",
+            "database_id": 37,
+            "name": "IT-NEW",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-09T13:40:56.863000",
+            "database_id": 35,
+            "name": "IT-Ticketsystem",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-03T14:49:16.707000",
+            "database_id": 22,
+            "name": "m1 bak",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-03T23:05:59.473000",
+            "database_id": 9,
+            "name": "M1-Data",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-08T15:01:16.577000",
+            "database_id": 33,
+            "name": "ModulareApp",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-06T12:49:37.850000",
+            "database_id": 32,
+            "name": "Parser",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-04-04T19:35:34.353000",
+            "database_id": 31,
+            "name": "patients",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 150,
+            "create_date": "2024-09-03T17:11:56.393000",
+            "database_id": 18,
+            "name": "SomnoDB",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T08:37:53.100000",
+            "database_id": 26,
+            "name": "SQLConHonorar",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-13T13:26:24.503000",
+            "database_id": 24,
+            "name": "SQLHK",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-13T11:30:27.793000",
+            "database_id": 15,
+            "name": "SQLHK_OLD",
+            "state_desc": "RECOVERY_PENDING"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-03-14T08:35:10.997000",
+            "database_id": 25,
+            "name": "SuPDatabase",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2025-05-03T23:29:31.580000",
+            "database_id": 40,
+            "name": "ueberweisungen",
+            "state_desc": "ONLINE"
+          },
+          {
+            "compatibility_level": 160,
+            "create_date": "2024-07-04T13:55:52.117000",
+            "database_id": 11,
+            "name": "ZAN_OLD",
+            "state_desc": "ONLINE"
+          }
+        ]
+      },
+      "success": true,
+      "request_data": {}
+    },
+    {
+      "test_name": "List-Tables (GET)",
+      "endpoint": "/api/list_tables",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "tables": [
+          {
+            "TABLE_NAME": "Abschlaege",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Aerzte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Anteile",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Arztabrechnung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Bestellung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezArztFacharzt",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezKontofuerungKstAnteil",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezKostenstelleBuchung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezKstAnteil",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezMaterialHKIst",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezMaterialHKSoll",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezPersonendatenkostenstelle",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezPersonendatenkostenstellen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Bildgebung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Buchung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Buchungen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Buchungen_rechnungsart",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Comboboxen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConAerzte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConBerechtigung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConDatenimport",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConDiagnosen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConFall",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConGesellschaft",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConKVKuerzungen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConLeistung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConPersonen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConStandorte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConUTag",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "CostClass",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Diagnose",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "DRG",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "EKG",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "EKG_xml",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Facharzt",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "factorial_contracts",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "factorial_cost_center_managment",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Firmen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "GehaltstabelletarifMFA",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Gesamthonorar",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Gesellschaft",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "header",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "HerzGefaesse",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Herzkatheter",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Herzteam",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Honorarbescheid",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Kontofuehrung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Kontonummern",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Kostenstellen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "KostenstellenAnalyse",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "KV_berechtigung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "KV_restzahlung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "kvabschlaege",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Mapping",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Material",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Materialeinteilung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Metadaten",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Monatsansicht",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "monatszeitbudget",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "OPS",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Ort",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Patient",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "PersonalkostenSchwarz",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart1",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart2",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart3",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart4",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart5",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart6",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart7",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart8",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart9",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Pflegepersonal",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "praxisgemeinschaft",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Preise",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Procedere",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "QFR",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Rechnungen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Sitze",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Standort",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "StandortDynamicMembers",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "StandortStaticMembers",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Statuslager",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Switchboard",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "sysdiagrams",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "TestFormatierung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersucher",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersucherabrechnung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "UntersucherartUntersucherabrechnung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "UntersuchungAerzte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungart",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungbildgebung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungdiagnose",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungherzgefaess",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungmaterial",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungops",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungpflege",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungprocedere",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "UntersuchungRoentgendaten",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Zuweiser",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          }
+        ]
+      },
+      "success": true,
+      "request_data": null
+    },
+    {
+      "test_name": "List-Tables (POST)",
+      "endpoint": "/api/list_tables",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "tables": [
+          {
+            "TABLE_NAME": "Abschlaege",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Aerzte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Anteile",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Arztabrechnung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Bestellung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezArztFacharzt",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezKontofuerungKstAnteil",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezKostenstelleBuchung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezKstAnteil",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezMaterialHKIst",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezMaterialHKSoll",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezPersonendatenkostenstelle",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "BezPersonendatenkostenstellen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Bildgebung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Buchung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Buchungen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Buchungen_rechnungsart",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Comboboxen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConAerzte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConBerechtigung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConDatenimport",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConDiagnosen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConFall",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConGesellschaft",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConKVKuerzungen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConLeistung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConPersonen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConStandorte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "ConUTag",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "CostClass",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Diagnose",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "DRG",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "EKG",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "EKG_xml",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Facharzt",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "factorial_contracts",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "factorial_cost_center_managment",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Firmen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "GehaltstabelletarifMFA",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Gesamthonorar",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Gesellschaft",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "header",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "HerzGefaesse",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Herzkatheter",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Herzteam",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Honorarbescheid",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Kontofuehrung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Kontonummern",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Kostenstellen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "KostenstellenAnalyse",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "KV_berechtigung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "KV_restzahlung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "kvabschlaege",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Mapping",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Material",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Materialeinteilung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Metadaten",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Monatsansicht",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "monatszeitbudget",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "OPS",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Ort",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Patient",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "PersonalkostenSchwarz",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart1",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart2",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart3",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart4",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart5",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart6",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart7",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart8",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Personendaten_uart9",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Pflegepersonal",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "praxisgemeinschaft",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Preise",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Procedere",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "QFR",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Rechnungen",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Sitze",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Standort",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "StandortDynamicMembers",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "StandortStaticMembers",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Statuslager",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Switchboard",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "sysdiagrams",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "TestFormatierung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersucher",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersucherabrechnung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "UntersucherartUntersucherabrechnung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "UntersuchungAerzte",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungart",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungbildgebung",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungdiagnose",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungherzgefaess",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungmaterial",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungops",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungpflege",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Untersuchungprocedere",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "UntersuchungRoentgendaten",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          },
+          {
+            "TABLE_NAME": "Zuweiser",
+            "TABLE_SCHEMA": "dbo",
+            "TABLE_TYPE": "BASE TABLE"
+          }
+        ]
+      },
+      "success": true,
+      "request_data": {
+        "database": "SuPDatabase"
+      }
+    },
+    {
+      "test_name": "Describe-Table",
+      "endpoint": "/api/describe_table",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "columns": [
+          {
+            "default_value": null,
+            "max_length": null,
+            "name": "ID",
+            "nullable": "NO",
+            "type": "int"
+          },
+          {
+            "default_value": null,
+            "max_length": null,
+            "name": "Fall",
+            "nullable": "YES",
+            "type": "int"
+          },
+          {
+            "default_value": null,
+            "max_length": null,
+            "name": "factorial_id",
+            "nullable": "YES",
+            "type": "real"
+          },
+          {
+            "default_value": null,
+            "max_length": 100,
+            "name": "Name",
+            "nullable": "YES",
+            "type": "nvarchar"
+          },
+          {
+            "default_value": null,
+            "max_length": null,
+            "name": "abschlag",
+            "nullable": "YES",
+            "type": "decimal"
+          },
+          {
+            "default_value": null,
+            "max_length": null,
+            "name": "datum_von",
+            "nullable": "YES",
+            "type": "date"
+          },
+          {
+            "default_value": null,
+            "max_length": null,
+            "name": "datum_bis",
+            "nullable": "YES",
+            "type": "date"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "COLUMN_NAME": "factorial_id",
+            "REFERENCED_COLUMN_NAME": "factorial_id",
+            "REFERENCED_TABLE_NAME": "Kostenstellen"
+          }
+        ],
+        "indexes": [],
+        "primaryKeys": [
+          "ID"
+        ],
+        "tableName": "Abschlaege"
+      },
+      "success": true,
+      "request_data": {
+        "tableName": "Abschlaege"
+      }
+    },
+    {
+      "test_name": "Execute-SQL (SELECT)",
+      "endpoint": "/api/execute_sql",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "columns": [
+          "version"
+        ],
+        "rowCount": 1,
+        "rows": [
+          {
+            "version": "Microsoft SQL Server 2022 (RTM-GDR) (KB5046861) - 16.0.1135.2 (X64) \n\tOct 18 2024 15:31:58 \n\tCopyright (C) 2022 Microsoft Corporation\n\tStandard Edition (64-bit) on Windows Server 2019 Datacenter 10.0 <X64> (Build 17763: ) (Hypervisor)\n"
+          }
+        ],
+        "success": true
+      },
+      "success": true,
+      "request_data": {
+        "query": "SELECT @@VERSION as version"
+      }
+    },
+    {
+      "test_name": "Execute-SQL (Ungültig)",
+      "endpoint": "/api/execute_sql",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "error": "(pyodbc.ProgrammingError) ('42S02', '[42S02] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Ungültiger Objektname \"nicht_existierende_tabelle\". (208) (SQLExecDirectW)')\n[SQL: SELECT * FROM nicht_existierende_tabelle]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "success": false
+      },
+      "success": true,
+      "request_data": {
+        "query": "SELECT * FROM nicht_existierende_tabelle"
+      }
+    },
+    {
+      "test_name": "MCP-Execute-SQL (SELECT)",
+      "endpoint": "/tools/execute_sql",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "content": [
+          {
+            "text": "{\"success\": true, \"rowCount\": 1, \"columns\": [\"version\"], \"rows\": [{\"version\": \"Microsoft SQL Server 2022 (RTM-GDR) (KB5046861) - 16.0.1135.2 (X64) \\n\\tOct 18 2024 15:31:58 \\n\\tCopyright (C) 2022 Microsoft Corporation\\n\\tStandard Edition (64-bit) on Windows Server 2019 Datacenter 10.0 <X64> (Build 17763: ) (Hypervisor)\\n\"}]}"
+          }
+        ]
+      },
+      "success": true,
+      "request_data": {
+        "sql": "SELECT @@VERSION as version"
+      }
+    },
+    {
+      "test_name": "MCP-Execute-SQL (mit Datenbankparameter)",
+      "endpoint": "/tools/execute_sql",
+      "method": "POST",
+      "status_code": 200,
+      "response": {
+        "content": [
+          {
+            "text": "{\"success\": true, \"rowCount\": 1, \"columns\": [\"current_db\"], \"rows\": [{\"current_db\": \"master\"}]}"
+          }
+        ]
+      },
+      "success": true,
+      "request_data": {
+        "sql": "SELECT DB_NAME() as current_db",
+        "database": "master"
+      }
+    }
+  ]
+}

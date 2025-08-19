@@ -1,0 +1,21 @@
+{
+  "db_test": {
+    "success": true,
+    "database": "SQLHK",
+    "table_exists": true,
+    "rows_with_question_mark": 34,
+    "rows_with_direct_string": 34,
+    "distinct_dates_count": 1417
+  },
+  "db_service": {
+    "success": false,
+    "error": "0",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\administrator.PRAXIS\\PycharmProjects\\MCPMS2\\mssql-api-server\\debug_untersuchung_detail.py\", line 134, in debug_database_service\n    logger.info(f\"Aktuelle Datenbank: {current_db['rows'][0][0]}\")\n                                       ~~~~~~~~~~~~~~~~~~~~~^^^\nKeyError: 0\n"
+  },
+  "untersuchung_service": {
+    "success": true,
+    "datum_filter_count": 0,
+    "id_filter_count": 0,
+    "no_filter_count": 0
+  }
+}

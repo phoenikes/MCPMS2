@@ -1,0 +1,11 @@
+{
+  "table_name": "Aerzte",
+  "search_fields": ["AerztID"],
+  "data": [
+    {
+      "AerztID": 999,
+      "Name": "Test Arzt",
+      "Vorname": "Test"
+    }
+  ]
+}

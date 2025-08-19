@@ -1,0 +1,4 @@
+{
+  "success": false,
+  "error": "List argument must consist only of tuples or dictionaries"
+}

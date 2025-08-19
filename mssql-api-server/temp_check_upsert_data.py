@@ -1,0 +1,77 @@
+def check_upsert_data(table: str, search_fields: Dict[str, Any], update_fields: Dict[str, Any], 
+                   key_fields: List[str], database: str = None, identity_columns: List[str] = None) -> Dict[str, Any]:
+    """
+    Prüft, ob ein Datensatz existiert und gibt zurück, ob ein Update oder Insert durchgeführt werden sollte.
+    Validiert außerdem Pflichtfelder und Datentypen für Insert-Operationen.
+    
+    Args:
+        table: Name der Tabelle, in der die Operation durchgeführt werden soll
+        search_fields: Dictionary mit Suchfeldern und -werten, z.B. {"ID": 100, "Name": "Test"}
+        update_fields: Dictionary mit zu aktualisierenden Feldern und Werten
+        key_fields: Liste der Schlüsselfelder für die Suche (Primärschlüssel oder eindeutige Felder)
+        database: Optional, Name der Datenbank (falls nicht die aktuelle Datenbank verwendet werden soll)
+        identity_columns: Optional, Liste der Identity-Spalten (wichtig für INSERT-Operationen)
+        
+    Returns:
+        Dictionary mit folgenden Schlüsseln:
+        - success: True, wenn die Prüfung erfolgreich war
+        - operation: "update" oder "insert", je nachdem, welche Operation durchgeführt werden sollte
+        - operation_code: 1 für Update, 2 für Insert
+        - table: Name der Tabelle
+        - result: Liste der gefundenen Datensätze (bei Update) oder leer (bei Insert)
+        - missing_fields: Liste der fehlenden Pflichtfelder (nur bei Insert mit fehlenden Feldern)
+        - type_errors: Dictionary mit Feldnamen und Fehlermeldungen (nur bei Insert mit ungültigen Datentypen)
+    """
+    url = f"{BASE_URL}/api/check_upsert_data"
+    payload = {
+        "table": table,
+        "search_fields": search_fields,
+        "update_fields": update_fields,
+        "key_fields": key_fields
+    }
+    
+    if database:
+        payload["database"] = database
+        
+    if identity_columns:
+        payload["identity_columns"] = identity_columns
+        
+    headers = {"Content-Type": "application/json"}
+    
+    try:
+        response = requests.post(url, json=payload, headers=headers)
+        
+        # Hole das JSON-Ergebnis, auch wenn der Statuscode ein Fehler ist
+        result = response.json()
+        
+        # Stelle sicher, dass missing_fields und type_errors immer in der Antwort enthalten sind
+        if 'missing_fields' not in result:
+            result['missing_fields'] = []
+            
+        if 'type_errors' not in result:
+            result['type_errors'] = {}
+        
+        # Wenn der Statuscode 400 ist, bedeutet das, dass die Validierung fehlgeschlagen ist
+        if response.status_code == 400:
+            logger.warning(f"Validierungsfehler: {result.get('error', 'Unbekannter Fehler')}")
+            # Stelle sicher, dass success auf False gesetzt ist
+            result['success'] = False
+            return result
+            
+        # Für andere Fehler
+        response.raise_for_status()
+        
+        # Prüfe, ob die Antwort einen Fehler enthält
+        if not result.get('success', True):
+            logger.warning(f"API-Fehler: {result.get('error', 'Unbekannter Fehler')}")
+            # Gib den Fehler zurück, damit die Tests ihn erkennen können
+            return result
+        
+        return result
+            
+    except requests.RequestException as e:
+        logger.error(f"API-Kommunikationsfehler: {str(e)}")
+        return {"success": False, "error": str(e)}
+    except Exception as e:
+        logger.error(f"Unerwarteter Fehler: {str(e)}")
+        return {"success": False, "error": str(e)}
